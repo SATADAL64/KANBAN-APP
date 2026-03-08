@@ -1,0 +1,100 @@
+.search-bar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-bar__input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-bar__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-bar__input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.search-bar__input:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04), 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+.search-bar__input-wrap:focus-within .search-bar__icon {
+    color: var(--accent);
+    transition: color 0.3s;
+}
+
+.search-bar__input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar__filters {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.search-bar__filter-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all var(--transition-fast), transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.search-bar__filter-btn:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    transform: scale(1.05);
+}
+
+.search-bar__filter-btn:active {
+    transform: scale(0.95);
+}
+
+.search-bar__filter-btn--active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--accent);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 600px) {
+    .search-bar__inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-bar__filters {
+        justify-content: center;
+    }
+}
