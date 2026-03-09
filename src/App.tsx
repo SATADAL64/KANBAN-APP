@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { useLenis } from './hooks/useLenis';
+import { useTheme } from './hooks/useTheme';
 import { useKanbanStore } from './hooks/useKanbanStore';
 import type { Task, Status } from './types';
 import Hero from './components/Hero/Hero';
@@ -8,10 +9,12 @@ import Board from './components/Board/Board';
 import TaskModal from './components/Modals/TaskModal';
 import DeleteConfirm from './components/Modals/DeleteConfirm';
 import SearchBar from './components/UI/SearchBar';
+import ThemeToggle from './components/UI/ThemeToggle';
 import './App.css';
 
 function App() {
   useLenis();
+  const { theme, toggleTheme } = useTheme();
   const store = useKanbanStore();
   const boardRef = useRef<HTMLDivElement>(null);
 
@@ -64,6 +67,8 @@ function App() {
   return (
     <div className="app">
       <div className="app__noise" />
+
+      <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
       <Hero onScrollToBoard={scrollToBoard} />
 

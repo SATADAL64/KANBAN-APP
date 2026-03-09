@@ -198,3 +198,42 @@
 .modal__btn--danger:active {
     transform: translateY(0px) scale(0.98);
 }
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+.light-theme .modal-backdrop {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.light-theme .modal {
+    background: var(--bg-surface);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.light-theme .modal__input,
+.light-theme .modal__textarea {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.light-theme .modal__input:focus,
+.light-theme .modal__textarea:focus {
+    border-color: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.02);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.light-theme .modal__priority-btn {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.light-theme .modal__priority-btn:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.light-theme .modal__btn--secondary {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.light-theme .modal__btn--secondary:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
