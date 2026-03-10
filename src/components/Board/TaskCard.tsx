@@ -16,11 +16,26 @@ const PRIORITY_COLORS: Record<Priority, string> = {
     high: 'var(--priority-high)',
 };
 
-function formatDate(ts: number): string {
+function formatDueDate(dateStr: string): string {
+    if (!dateStr) return '';
+    const date = new Date(dateStr + 'T00:00:00');
     return new Intl.DateTimeFormat('en', {
-        month: 'short',
         day: 'numeric',
-    }).format(ts);
+        month: 'short',
+        year: 'numeric',
+    }).format(date);
+}
+
+function getDueDateStatus(dateStr: string): 'overdue' | 'today' | 'upcoming' | '' {
+    if (!dateStr) return '';
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(dateStr + 'T00:00:00');
+    due.setHours(0, 0, 0, 0);
+    const diff = due.getTime() - today.getTime();
+    if (diff < 0) return 'overdue';
+    if (diff === 0) return 'today';
+    return 'upcoming';
 }
 
 const TaskCard = React.memo(function TaskCard({ task, onEdit, onDelete, overlay }: TaskCardProps) {
@@ -41,11 +56,14 @@ const TaskCard = React.memo(function TaskCard({ task, onEdit, onDelete, overlay 
             opacity: isDragging ? 0.4 : 1,
         };
 
+    const dueStatus = getDueDateStatus(task.dueDate);
+
     const className = [
         'task-card',
         isDragging && 'task-card--dragging',
         overlay && 'task-card--overlay',
         task.priority === 'high' && 'task-card--high',
+        (dueStatus === 'overdue' || dueStatus === 'today') && 'task-card--urgent',
     ]
         .filter(Boolean)
         .join(' ');
@@ -91,7 +109,12 @@ const TaskCard = React.memo(function TaskCard({ task, onEdit, onDelete, overlay 
                     />
                     {task.priority}
                 </span>
-                <span className="task-card__date">{formatDate(task.createdAt)}</span>
+
+                {task.dueDate && (
+                    <span className={`task-card__due task-card__due--${dueStatus}`}>
+                        📅 {dueStatus === 'overdue' ? 'Due date passed' : dueStatus === 'today' ? 'Due today' : formatDueDate(task.dueDate)}
+                    </span>
+                )}
             </div>
         </div>
     );

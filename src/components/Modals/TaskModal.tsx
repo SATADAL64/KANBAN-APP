@@ -6,17 +6,22 @@ import './Modal.css';
 interface TaskModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onSave: (title: string, description: string, priority: Priority) => void;
+    onSave: (title: string, description: string, priority: Priority, dueDate: string) => void;
     editingTask?: Task | null;
     defaultStatus?: Status;
 }
 
 const PRIORITIES: Priority[] = ['low', 'medium', 'high'];
 
+function getTodayISO(): string {
+    return new Date().toISOString().split('T')[0];
+}
+
 export default function TaskModal({ isOpen, onClose, onSave, editingTask }: TaskModalProps) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [priority, setPriority] = useState<Priority>('medium');
+    const [dueDate, setDueDate] = useState('');
     const [error, setError] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -26,10 +31,12 @@ export default function TaskModal({ isOpen, onClose, onSave, editingTask }: Task
                 setTitle(editingTask.title);
                 setDescription(editingTask.description || '');
                 setPriority(editingTask.priority);
+                setDueDate(editingTask.dueDate || '');
             } else {
                 setTitle('');
                 setDescription('');
                 setPriority('medium');
+                setDueDate(getTodayISO());
             }
             setError('');
             setTimeout(() => inputRef.current?.focus(), 100);
@@ -43,7 +50,7 @@ export default function TaskModal({ isOpen, onClose, onSave, editingTask }: Task
             inputRef.current?.focus();
             return;
         }
-        onSave(trimmed, description.trim(), priority);
+        onSave(trimmed, description.trim(), priority, dueDate);
         onClose();
     };
 
@@ -104,20 +111,34 @@ export default function TaskModal({ isOpen, onClose, onSave, editingTask }: Task
                             />
                         </div>
 
-                        <div className="modal__field">
-                            <label className="modal__label">Priority</label>
-                            <div className="modal__priority-group">
-                                {PRIORITIES.map(p => (
-                                    <button
-                                        key={p}
-                                        className={`modal__priority-btn modal__priority-btn--${p} ${priority === p ? 'modal__priority-btn--active' : ''
+                        <div className="modal__field-row">
+                            <div className="modal__field modal__field--half">
+                                <label className="modal__label">Priority</label>
+                                <div className="modal__priority-group">
+                                    {PRIORITIES.map(p => (
+                                        <button
+                                            key={p}
+                                            className={`modal__priority-btn modal__priority-btn--${p} ${
+                                                priority === p ? 'modal__priority-btn--active' : ''
                                             }`}
-                                        onClick={() => setPriority(p)}
-                                        type="button"
-                                    >
-                                        {p}
-                                    </button>
-                                ))}
+                                            onClick={() => setPriority(p)}
+                                            type="button"
+                                        >
+                                            {p}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="modal__field modal__field--half">
+                                <label className="modal__label">Due Date</label>
+                                <input
+                                    className="modal__input modal__input--date"
+                                    type="date"
+                                    value={dueDate}
+                                    min={getTodayISO()}
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDueDate(e.target.value)}
+                                />
                             </div>
                         </div>
 

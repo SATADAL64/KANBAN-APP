@@ -47,11 +47,11 @@ function App() {
   }, [store.tasks]);
 
   const handleSaveTask = useCallback(
-    (title: string, description: string, priority: Task['priority']) => {
+    (title: string, description: string, priority: Task['priority'], dueDate: string) => {
       if (editingTask) {
-        store.updateTask(editingTask.id, { title, description: description || undefined, priority });
+        store.updateTask(editingTask.id, { title, description: description || undefined, priority, dueDate });
       } else {
-        store.addTask(title, description, priority);
+        store.addTask(title, description, priority, dueDate);
       }
     },
     [editingTask, store]

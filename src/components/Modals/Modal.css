@@ -33,6 +33,25 @@
     margin-bottom: 1.25rem;
 }
 
+.modal__field-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.modal__field--half {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.modal__input--date {
+    color-scheme: dark;
+}
+
+.light-theme .modal__input--date {
+    color-scheme: light;
+}
+
 .modal__label {
     display: block;
     font-size: 0.7rem;

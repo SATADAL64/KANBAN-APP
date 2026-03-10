@@ -315,6 +315,42 @@
     color: var(--text-muted);
 }
 
+/* Due date badge */
+.task-card__due {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.task-card__due--overdue {
+    color: var(--priority-high);
+    font-weight: 700;
+}
+
+.task-card__due--today {
+    color: var(--priority-medium);
+    font-weight: 700;
+}
+
+/* Urgent card (overdue / due today) highlight */
+.task-card--urgent {
+    border-color: rgba(251, 191, 36, 0.25);
+    animation: urgentPulse 3s ease-in-out infinite;
+}
+
+.task-card--urgent.task-card--high {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+@keyframes urgentPulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(251, 191, 36, 0.1); }
+    50% { box-shadow: 0 0 14px rgba(251, 191, 36, 0.18); }
+}
+
 .task-card--high {
     box-shadow: 0 0 8px rgba(239, 68, 68, 0.15), 0 0 24px rgba(239, 68, 68, 0.06);
     border-color: rgba(239, 68, 68, 0.2);
