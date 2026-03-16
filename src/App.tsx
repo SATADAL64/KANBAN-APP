@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { useLenis } from './hooks/useLenis';
 import { useTheme } from './hooks/useTheme';
 import { useKanbanStore } from './hooks/useKanbanStore';
@@ -112,6 +113,8 @@ function App() {
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
       />
+
+      <Analytics />
     </div>
   );
 }
